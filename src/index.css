@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradually scale down from tablet to small phone */
+@media (max-width: 768px) {
+  html {
+    font-size: clamp(14px, calc(12.57px + 0.446vw), 16px);
+  }
+}
+
+/* Ultra-wide screens */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 20px;
+  }
+}@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradually scale down from tablet to small phone */
+@media (max-width: 768px) {
+  html {
+    font-size: clamp(14px, calc(12.57px + 0.446vw), 16px);
+  }
+}
+
+/* Ultra-wide screens */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 20px;
+  }
+}
