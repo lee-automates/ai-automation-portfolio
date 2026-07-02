@@ -1,75 +1,90 @@
-# React + TypeScript + Vite
+# Lee Automates
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lee Automates is a portfolio website for showcasing review-first AI automation systems for service businesses.
 
-Currently, two official plugins are available:
+The project highlights practical workflows that help organize leads, draft replies, prepare appointments, and route invoice review tasks while keeping human review in place.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Site
 
-## React Compiler
+[https://lee-automates.vercel.app/](https://lee-automates.vercel.app/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Motion
+- ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Featured Automation Projects
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **AI Email Intake Pipeline**  
+  Classifies incoming emails, applies Gmail labels, prepares draft replies, and logs review-ready records.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **AI Lead Intake Pipeline**  
+  Turns form submissions into qualified CRM records, follow-up drafts, and review alerts.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **AI Appointment Prep System**  
+  Turns booked consultations into prep summaries, pre-call questions, draft emails, records, and owner alerts.
 
+- **AI Invoice Review System**  
+  Classifies invoice emails, routes clear PDFs, creates review records, prepares review tasks, and sends alerts.
+
+## Folder Structure
+
+```text
+ai-automation-portfolio/
+├─ public/
+│  ├─ case-studies/
+│  ├─ workflow-images/
+│  └─ favicon.png
+├─ src/
+│  ├─ assets/
+│  ├─ components/
+│  ├─ data/
+│  ├─ types/
+│  ├─ App.tsx
+│  ├─ index.css
+│  └─ main.tsx
+├─ index.html
+├─ package.json
+├─ package-lock.json
+├─ vite.config.ts
+├─ tsconfig.json
+├─ tsconfig.app.json
+├─ tsconfig.node.json
+└─ eslint.config.js
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Local Setup
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Install dependencies:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+```
 
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+Run lint checks:
+
+```bash
+npm run lint
 ```
