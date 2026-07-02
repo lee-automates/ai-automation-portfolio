@@ -13,9 +13,9 @@ export default function Contact() {
         </h2>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-          I’m open to automation projects where the goal is to reduce repetitive
-          admin work, prepare review-ready outputs, and keep important decisions
-          under human control.
+          I'm open to automation projects that organize requests, prepare
+          follow-ups, route tasks, or turn repetitive business processes into
+          clearer workflows.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

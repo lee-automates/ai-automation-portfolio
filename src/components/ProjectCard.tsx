@@ -18,9 +18,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
           Case {project.caseNo}
         </span>
 
-        <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-300">
-          {project.status}
-        </span>
+
       </div>
 
       <div className="mt-4 xl:mt-5">
@@ -42,14 +40,14 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
       </p>
 
       <div className="mt-4 border-t border-white/10 pt-4 xl:mt-5">
-        <p className="text-sm font-medium text-cyan-300">Proof highlight</p>
+        <p className="text-sm font-medium text-cyan-300">Tested with</p>
         <p className="mt-2 text-xs leading-5 text-slate-400 xl:text-sm xl:leading-6">
           {project.proof}
         </p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2 xl:mt-5">
-        {project.tools.slice(0, 4).map((tool) => (
+        {project.tools.map((tool) => (
           <span
             key={tool}
             className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300 xl:px-3"

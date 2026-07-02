@@ -6,7 +6,7 @@ export const projects: Project[] = [
     caseNo: "01",
     title: "AI Email Intake Pipeline",
     type: "Inbox Classification + Draft Reply System",
-    status: "Portfolio Build",
+    status: "s",
     pdf: "/case-studies/ai-email-intake-pipeline.pdf",
     workflowImages: [
       "/workflow-images/ai-email-main-zap.png",
@@ -14,9 +14,9 @@ export const projects: Project[] = [
       "/workflow-images/ai-email-completion-tracker-zap.png",
     ],
     overview:
-      "Classifies incoming emails, applies Gmail labels, prepares draft replies, and logs review-ready records for the owner.",
+      "Classifies incoming emails, applies Gmail labels, prepares draft replies, and logs key inquiry details for easier follow-up.",
     proof:
-      "Validated with lead inquiries, support messages, payment questions, newsletters, and no-reply emails.",
+      "Lead inquiries, support messages, payment questions, newsletters, and no-reply emails.",
     tools: ["Gmail", "Zapier", "AI by Zapier", "Google Sheets"],
     workflow: [
       "Email received",
@@ -28,9 +28,9 @@ export const projects: Project[] = [
     problem:
       "Business inboxes can quickly become messy when leads, support requests, billing questions, newsletters, and unrelated messages all arrive in the same place.",
     built:
-      "I built a review-first email intake workflow that classifies messages, applies route labels, creates safe Gmail drafts, and logs key details so the owner can review before responding.",
+      "I built an email intake workflow that classifies messages, applies Gmail labels, creates Gmail draft replies, and logs key details so important inquiries are easier to track and follow up on.",
     result:
-      "The system reduces manual sorting and gives the owner a clearer review queue without auto-sending messages or making final decisions.",
+      "The system is designed to reduce manual inbox sorting, keep inquiries organized, and prepare draft replies without auto-sending messages.",
   },
   {
     id: "lead-intake",
@@ -41,9 +41,9 @@ export const projects: Project[] = [
     pdf: "/case-studies/ai-lead-intake-pipeline.pdf",
     workflowImages: ["/workflow-images/ai-lead-main-zap.png"],
     overview:
-      "Turns form submissions into qualified CRM records, Gmail follow-up drafts, and Slack review alerts.",
-    proof: "Validated with Hot, Warm, Cold, and Spam lead routing tests.",
-    tools: ["Tally", "Zapier", "HubSpot", "Gmail", "Slack"],
+      "Turns form submissions into qualified lead records, CRM updates, Gmail follow-up drafts, and owner alerts.",
+    proof: "Hot, Warm, Cold, and Spam lead routing tests.",
+    tools: ["Tally", "Zapier", "HubSpot", "Gmail", "Slack", "AI by Zapier"],
     workflow: [
       "Form submitted",
       "AI qualifies lead",
@@ -52,11 +52,11 @@ export const projects: Project[] = [
       "Slack alert sent",
     ],
     problem:
-      "New form leads often need manual review, scoring, CRM entry, follow-up drafting, and team notification before anyone can take action.",
+      "New form leads often need scoring, CRM entry, follow-up drafting, and owner notification before anyone can take action.",
     built:
-      "I built a lead intake workflow that reads form details, classifies the lead, creates CRM records, prepares a Gmail draft, and alerts the owner for review.",
+      "I built a lead intake workflow that reads form details, classifies the lead, creates CRM records, prepares a Gmail draft, and sends an owner alert.",
     result:
-      "The system creates a cleaner lead review process while keeping human approval in place before any follow-up is sent.",
+      "The system is designed to organize new lead submissions, prepare follow-up drafts, and keep CRM records ready before any email is sent.",
   },
   {
     id: "appointment-prep",
@@ -69,14 +69,14 @@ export const projects: Project[] = [
     overview:
       "Turns booked consultations into prep summaries, pre-call questions, Gmail drafts, Airtable records, and owner alerts.",
     proof:
-      "Validated with website, coaching, fitness, and blank optional-answer booking scenarios.",
+      "Website, coaching, fitness, and blank optional-answer booking scenarios.",
     tools: [
       "Calendly",
       "Google Calendar",
       "Zapier",
       "Gmail",
       "Airtable",
-      "Telegram",
+      "AI by Zapier",
     ],
     workflow: [
       "Booking created",
@@ -86,11 +86,11 @@ export const projects: Project[] = [
       "Owner alert sent",
     ],
     problem:
-      "Consultation bookings often contain useful client details, but owners still need to manually review answers, prepare questions, and organize call context.",
+      "Consultation bookings can include useful client details, but owners still need to review answers, prepare questions, and organize call context.",
     built:
-      "I built an appointment prep workflow that turns booking details into an owner-facing summary, pre-call questions, Gmail draft, Airtable record, and Telegram alert.",
+      "I built an appointment prep workflow that turns booking details into a summary, pre-call questions, Gmail draft, Airtable record, and owner alert.",
     result:
-      "The system helps the owner enter calls with clearer context while avoiding automatic promises, pricing, or decisions.",
+      "The system is designed to organize booking context, prepare useful call notes, and help owners enter appointments with clearer information.",
   },
   {
     id: "invoice-review",
@@ -107,9 +107,9 @@ export const projects: Project[] = [
       "/workflow-images/ai-invoice-unknown-source-processor-zap.png",
     ],
     overview:
-      "Classifies invoice emails, routes clear PDFs, creates review records, prepares ClickUp tasks, and sends Slack alerts.",
+      "Classifies invoice emails, routes clear PDFs, creates review records, prepares ClickUp tasks, and sends owner alerts.",
     proof:
-      "Validated with email-body invoices, portal invoices, one-PDF invoices, multiple-PDF cases, and rejected non-invoice emails.",
+      "Email-body invoices, portal invoices, one-PDF invoices, multiple-PDF cases, and rejected non-invoice emails.",
     tools: ["Gmail", "Zapier", "PDF.co", "Airtable", "ClickUp", "Slack"],
     workflow: [
       "Invoice email received",
@@ -123,6 +123,6 @@ export const projects: Project[] = [
     built:
       "I built an invoice review routing system that classifies invoice sources, stores clear review records, creates ClickUp tasks, parses one clear PDF when safe, and alerts reviewers.",
     result:
-      "The system prepares invoice review work without approving payments, choosing unclear files, scraping portals, or replacing human approval.",
+      "The system is designed to organize invoice review work without approving payments, choosing unclear files, scraping portals, or replacing human approval.",
   },
 ];

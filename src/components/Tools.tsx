@@ -13,9 +13,9 @@ export default function Tools() {
         </h2>
 
         <p className="mt-6 text-lg leading-8 text-slate-300">
-          A focused set of automation, CRM, communication, scheduling,
-          document, validation, and visual tools I’ve used, tested, or worked
-          with while building my automation portfolio systems.
+          A focused set of tools I've used while building automation systems
+          across intake, CRM, scheduling, documents, alerts, and workflow
+          routing.
         </p>
       </div>
 

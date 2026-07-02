@@ -13,7 +13,7 @@ export default function ProjectModal({
   onOpenImage,
 }: ProjectModalProps) {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 py-6 xl:py-8">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto px-4 py-6 lg:items-center xl:py-8">
       <button
         type="button"
         aria-label="Close case study"
@@ -31,7 +31,7 @@ export default function ProjectModal({
           ×
         </button>
 
-        <div className="grid gap-0 lg:grid-cols-[35%_65%]">
+        <div className="grid items-start gap-0 lg:items-stretch lg:grid-cols-[35%_65%]">
           <aside className="border-b border-white/10 p-5 md:p-5 lg:border-b-0 lg:border-r lg:border-white/10 xl:p-8">
             <p className="text-xs uppercase tracking-[0.3em] text-cyan-300 xl:text-sm">
               Case // {project.caseNo}
@@ -46,10 +46,7 @@ export default function ProjectModal({
             </p>
 
             <div className="mt-3 flex flex-wrap gap-2 xl:mt-6">
-              <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-300">
-                {project.status}
-              </span>
-              {project.tools.slice(0, 3).map((tool) => (
+              {project.tools.map((tool) => (
                 <span
                   key={tool}
                   className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300 xl:px-3"
@@ -83,13 +80,13 @@ export default function ProjectModal({
             </div>
           </aside>
 
-          <section className="p-5 md:p-5 lg:p-6 xl:p-12">
+          <section className="p-5 md:p-5 lg:flex lg:items-center lg:p-6 xl:p-12">
             <div className="max-w-5xl">
               <div>
                 <p className="text-xs uppercase tracking-[0.25em] text-cyan-300 xl:text-sm">
                   The Problem
                 </p>
-                <p className="mt-3 text-sm leading-6 text-slate-300 xl:mt-4 xl:text-lg xl:leading-8">
+                <p className="mt-3 text-sm leading-6 text-slate-300 lg:text-base lg:leading-7 xl:mt-4 xl:text-[1.0625rem] xl:leading-8 2xl:text-lg">
                   {project.problem}
                 </p>
               </div>
@@ -98,16 +95,16 @@ export default function ProjectModal({
                 <p className="text-xs uppercase tracking-[0.25em] text-cyan-300 xl:text-sm">
                   What I Built
                 </p>
-                <p className="mt-3 text-sm leading-6 text-slate-300 xl:mt-4 xl:text-lg xl:leading-8">
+                <p className="mt-3 text-sm leading-6 text-slate-300 lg:text-base lg:leading-7 xl:mt-4 xl:text-[1.0625rem] xl:leading-8 2xl:text-lg">
                   {project.built}
                 </p>
               </div>
 
-              <div className="mt-6 border-l border-cyan-300 bg-white/[0.03] p-4 xl:mt-10 xl:p-6">
+              <div className="mt-6 xl:mt-10">
                 <p className="text-xs uppercase tracking-[0.25em] text-cyan-300 xl:text-sm">
-                  Result / Proof
+                  What It Shows
                 </p>
-                <p className="mt-3 text-sm leading-6 text-slate-300 xl:mt-4 xl:text-lg xl:leading-8">
+                <p className="mt-3 text-sm leading-6 text-slate-300 lg:text-base lg:leading-7 xl:mt-4 xl:text-[1.0625rem] xl:leading-8 2xl:text-lg">
                   {project.result}
                 </p>
               </div>

@@ -108,7 +108,7 @@ export default function Projects() {
           </p>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight md:text-4xl xl:text-5xl">
-            Portfolio systems built around real workflow problems.
+            Automation projects built around real workflow problems.
           </h2>
         </div>
 

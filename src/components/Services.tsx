@@ -12,12 +12,12 @@ export default function Services() {
         </p>
 
         <h2 className="mt-4 text-4xl font-bold md:text-5xl">
-          Review-first automation systems for real business workflows.
+          Practical automation systems for messy business workflows.
         </h2>
 
         <p className="mt-6 text-lg leading-8 text-slate-300">
-          I focus on automation systems that reduce repetitive admin work while
-          keeping important decisions under human control.
+          I build systems that help organize requests, prepare follow-ups, route
+          tasks, and keep business workflows easier to manage.
         </p>
       </div>
 
