@@ -4,7 +4,7 @@ export default function Contact() {
   return (
     <section id="contact" className="scroll-mt-24 px-6 py-24 md:py-28">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">
+        <p className="text-sm uppercase tracking-[0.3em] text-cyan-700 dark:text-cyan-300">
           Contact
         </p>
 
@@ -12,7 +12,7 @@ export default function Contact() {
           Have a workflow you want to organize?
         </h2>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-700 dark:text-slate-300">
           I'm open to automation projects that organize requests, prepare
           follow-ups, route tasks, or turn repetitive business processes into
           clearer workflows.
@@ -23,7 +23,7 @@ export default function Contact() {
             href={site.gmailComposeUrl}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-cyan-300 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-200"
+            className="button-hover rounded-full bg-cyan-300 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-200"
           >
             Email Me
           </a>
@@ -32,7 +32,7 @@ export default function Contact() {
             href={site.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-white/15 px-6 py-3 font-semibold text-white hover:bg-white/10"
+            className="button-hover rounded-full border border-slate-900/15 px-6 py-3 font-semibold text-slate-900 hover:bg-slate-900/5 dark:border-white/15 dark:text-white dark:hover:bg-white/10"
           >
             View GitHub
           </a>

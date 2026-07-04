@@ -5,6 +5,7 @@ type WorkflowPreviewProps = {
   images?: string[];
   compact?: boolean;
   modal?: boolean;
+  modalFocus?: boolean;
   onImageClick?: (image: string, index: number) => void;
 };
 
@@ -13,6 +14,7 @@ export default function WorkflowPreview({
   images = [],
   compact = false,
   modal = false,
+  modalFocus = false,
   onImageClick,
 }: WorkflowPreviewProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -79,10 +81,16 @@ export default function WorkflowPreview({
       className={`relative flex ${
         compact
           ? "h-28 sm:h-32 xl:h-36"
-          : modal
-            ? "h-40 sm:h-48 lg:h-40 xl:h-56"
+          : modalFocus
+            ? "h-56 sm:h-64 lg:h-80"
+            : modal
+              ? "h-40 sm:h-48 lg:h-40 xl:h-56"
             : "h-72 md:h-[420px] 2xl:h-[520px]"
-      } items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-slate-900/70 text-center text-sm text-slate-500 ${canOpenImage ? "cursor-zoom-in" : ""}`}
+      } items-center justify-center overflow-hidden rounded-2xl border border-slate-900/10 text-center text-sm text-slate-500 shadow-sm shadow-slate-900/10 ring-1 ring-white/70 dark:border-white/10 dark:shadow-black/20 dark:ring-white/5 ${
+        modalFocus
+          ? "bg-gradient-to-br from-white/95 via-white/90 to-slate-100/80 dark:from-slate-800/45 dark:via-slate-800/35 dark:to-cyan-950/20"
+          : "bg-gradient-to-br from-white/95 via-slate-50/90 to-cyan-50/70 dark:from-slate-950/95 dark:via-slate-900/90 dark:to-cyan-950/40"
+      } ${canOpenImage ? "cursor-zoom-in" : ""}`}
     >
       {images.length > 0 ? (
         <>
@@ -91,7 +99,9 @@ export default function WorkflowPreview({
               key={image}
               src={image}
               alt={`${title} workflow ${index + 1}`}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 sm:object-contain ${
+              className={`absolute inset-0 h-full w-full object-contain object-center transition-[opacity,transform] duration-700 ${
+                modalFocus ? "scale-[1.12] p-1 sm:p-1.5" : "scale-[1.04] p-2 sm:p-3"
+              } ${
                 index === activeIndex ? "opacity-100" : "opacity-0"
               }`}
             />

@@ -27,7 +27,7 @@ export default function ImageLightbox({
           type="button"
           aria-label="Close enlarged workflow image"
           onClick={onClose}
-          className="absolute -right-2 -top-2 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-slate-950/90 text-2xl text-slate-300 shadow-xl hover:bg-white/10 hover:text-white sm:-right-4 sm:-top-4"
+          className="button-hover absolute -right-2 -top-2 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-slate-950/90 text-2xl text-slate-300 shadow-xl hover:bg-white/10 hover:text-white sm:-right-4 sm:-top-4"
         >
           ×
         </button>
@@ -38,7 +38,7 @@ export default function ImageLightbox({
               type="button"
               aria-label="Show previous workflow image"
               onClick={onPrevious}
-              className="absolute left-0 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-slate-950/80 text-3xl text-slate-200 shadow-xl hover:bg-cyan-300 hover:text-slate-950 sm:left-4"
+              className="button-hover absolute left-0 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-slate-950/80 text-3xl text-slate-200 shadow-xl hover:bg-cyan-300 hover:text-slate-950 sm:left-4"
             >
               ‹
             </button>
@@ -47,7 +47,7 @@ export default function ImageLightbox({
               type="button"
               aria-label="Show next workflow image"
               onClick={onNext}
-              className="absolute right-0 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-slate-950/80 text-3xl text-slate-200 shadow-xl hover:bg-cyan-300 hover:text-slate-950 sm:right-4"
+              className="button-hover absolute right-0 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-slate-950/80 text-3xl text-slate-200 shadow-xl hover:bg-cyan-300 hover:text-slate-950 sm:right-4"
             >
               ›
             </button>

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence } from "motion/react";
 import { projects } from "../data/projects";
 import type { ImageLightboxState, Project } from "../types/portfolio";
 import ImageLightbox from "./ImageLightbox";
@@ -54,11 +56,9 @@ export default function Projects() {
       }
     };
 
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedProject, imageLightbox]);
@@ -96,6 +96,41 @@ export default function Projects() {
     });
   };
 
+  const portalRoot = typeof document !== "undefined" ? document.body : null;
+
+  const modalPortal = portalRoot
+    ? createPortal(
+        <>
+          <AnimatePresence>
+            {selectedProject && (
+              <ProjectModal
+                key={selectedProject.id}
+                project={selectedProject}
+                onClose={closeProjectModal}
+                onOpenImage={(index) =>
+                  setImageLightbox({
+                    images: selectedProject.workflowImages,
+                    title: selectedProject.title,
+                    index,
+                  })
+                }
+              />
+            )}
+          </AnimatePresence>
+
+          {imageLightbox && (
+            <ImageLightbox
+              imageLightbox={imageLightbox}
+              onClose={() => setImageLightbox(null)}
+              onPrevious={showPreviousLightboxImage}
+              onNext={showNextLightboxImage}
+            />
+          )}
+        </>,
+        portalRoot,
+      )
+    : null;
+
   return (
     <>
       <section
@@ -103,7 +138,7 @@ export default function Projects() {
         className="mx-auto max-w-7xl 2xl:max-w-[1600px] scroll-mt-24 px-6 py-20 xl:py-24"
       >
         <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-cyan-300 xl:text-sm">
+          <p className="text-xs uppercase tracking-[0.3em] text-cyan-700 xl:text-sm dark:text-cyan-300">
             Featured Automation Projects
           </p>
 
@@ -123,28 +158,7 @@ export default function Projects() {
         </div>
       </section>
 
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={closeProjectModal}
-          onOpenImage={(index) =>
-            setImageLightbox({
-              images: selectedProject.workflowImages,
-              title: selectedProject.title,
-              index,
-            })
-          }
-        />
-      )}
-
-      {imageLightbox && (
-        <ImageLightbox
-          imageLightbox={imageLightbox}
-          onClose={() => setImageLightbox(null)}
-          onPrevious={showPreviousLightboxImage}
-          onNext={showNextLightboxImage}
-        />
-      )}
+      {modalPortal}
     </>
   );
 }

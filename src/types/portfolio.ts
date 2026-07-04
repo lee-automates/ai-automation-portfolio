@@ -1,7 +1,19 @@
 export type Service = {
-  icon: string;
+  icon: "intake" | "ai" | "crm" | "admin";
   title: string;
   description: string;
+};
+
+export type MiniWorkflowNode = {
+  id: string;
+  label: string;
+  description: string;
+  tone: "neutral" | "valid" | "invalid";
+};
+
+export type ProjectMiniWorkflow = {
+  description: string;
+  nodes: MiniWorkflowNode[];
 };
 
 export type Project = {
@@ -16,6 +28,7 @@ export type Project = {
   proof: string;
   tools: string[];
   workflow: string[];
+  miniWorkflow?: ProjectMiniWorkflow;
   problem: string;
   built: string;
   result: string;

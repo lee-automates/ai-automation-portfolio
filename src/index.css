@@ -1,31 +1,290 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --site-background: radial-gradient(
+    125% 125% at 50% 10%,
+    #ffffff 40%,
+    #bae6fd 100%
+  );
+  --site-texture: radial-gradient(
+    rgba(100, 116, 139, 0.28) 1px,
+    transparent 1px
+  );
+  --site-texture-size: 18px 18px;
+  --site-texture-opacity: 0.45;
+  --scrollbar-track: rgba(255, 255, 255, 0.35);
+  --scrollbar-thumb: rgba(8, 145, 178, 0.42);
+  --scrollbar-thumb-hover: rgba(8, 145, 178, 0.62);
+  color-scheme: light;
+}
+
+:root.dark {
+  --site-background: radial-gradient(
+    125% 125% at 50% 10%,
+    #020617 40%,
+    #155e75 100%
+  );
+  --site-texture: radial-gradient(
+    rgba(255, 255, 255, 0.18) 1px,
+    transparent 1px
+  );
+  --site-texture-size: 20px 20px;
+  --site-texture-opacity: 0.28;
+  --scrollbar-track: rgba(2, 6, 23, 0.45);
+  --scrollbar-thumb: rgba(103, 232, 249, 0.28);
+  --scrollbar-thumb-hover: rgba(103, 232, 249, 0.48);
+  color-scheme: dark;
+}
+
 html {
-  scroll-behavior: smooth;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
 }
 
-/* Gradually scale down from tablet to small phone */
-@media (max-width: 768px) {
-  html {
-    font-size: clamp(14px, calc(12.57px + 0.446vw), 16px);
+body {
+  min-width: 320px;
+  background: var(--site-background);
+  font-family:
+    "Manrope",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  transition: background 300ms ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--site-texture);
+  background-size: var(--site-texture-size);
+  opacity: var(--site-texture-opacity);
+  transition:
+    background-image 300ms ease,
+    background-size 300ms ease,
+    opacity 300ms ease;
+}
+
+* {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.availability-orb::before,
+.availability-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  animation: availability-radar 2.4s cubic-bezier(0, 0.4, 0.2, 1) infinite;
+}
+
+.availability-orb::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes availability-radar {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.45);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
   }
 }
 
-/* Ultra-wide screens */
-@media (min-width: 1920px) {
-  html {
-    font-size: 18px;
+@media (prefers-reduced-motion: reduce) {
+  .availability-orb::before,
+  .availability-orb::after {
+    animation: none;
+    opacity: 0;
   }
 }
 
-@media (min-width: 2400px) {
-  html {
-    font-size: 20px;
-  }
-}@import "tailwindcss";
+.tools-marquee {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
 
-html {
-  scroll-behavior: smooth;
+.tools-marquee-track {
+  animation: tools-marquee 32s linear infinite;
+}
+
+.button-hover {
+  transition-property: translate, box-shadow, background-color, border-color,
+    color, opacity, padding, width, height;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+.button-hover:hover {
+  translate: 0 -2px;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+}
+
+.button-hover:active {
+  translate: 0 0;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+}
+
+.workflow-step-signal {
+  position: relative;
+  width: 26px;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 182, 212, 0.08),
+    rgba(6, 182, 212, 0.3),
+    rgba(6, 182, 212, 0.08)
+  );
+  overflow: hidden;
+}
+
+.workflow-step-signal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgb(103, 232, 249);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  transform: translateY(-50%);
+  animation: workflow-step-signal 2.8s ease-in-out infinite;
+  animation-delay: var(--workflow-step-delay, 0s);
+}
+
+:root.dark .workflow-step-signal {
+  background: linear-gradient(
+    90deg,
+    rgba(103, 232, 249, 0.06),
+    rgba(103, 232, 249, 0.24),
+    rgba(103, 232, 249, 0.06)
+  );
+}
+
+:root.dark .workflow-step-signal::after {
+  background: rgb(165, 243, 252);
+  box-shadow: 0 0 12px rgba(103, 232, 249, 0.45);
+}
+
+:root.dark .button-hover:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+}
+
+:root.dark .button-hover:active {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes tools-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes workflow-step-signal {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translate(0, -50%);
+  }
+
+  24% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate(17px, -50%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(17px, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .tools-marquee-track {
+    animation: none;
+    flex-wrap: nowrap;
+    width: auto;
+  }
+
+  .tools-marquee-copy {
+    display: none;
+  }
+
+  .button-hover:hover,
+  .button-hover:active {
+    translate: 0 0;
+  }
+
+  .workflow-step-signal::after {
+    animation: none;
+    left: 50%;
+    opacity: 0.85;
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* Gradually scale down from tablet to small phone */
