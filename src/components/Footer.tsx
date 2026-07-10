@@ -41,7 +41,9 @@ export default function Footer() {
             <h3 className="font-semibold text-slate-950 dark:text-white">Connect</h3>
             <div className="mt-4 flex max-w-sm flex-col gap-3">
               <a
-                href={`mailto:${site.email}`}
+                href={site.gmailComposeUrl}
+                target="_blank"
+                rel="noreferrer"
                 className={contactLinkClassName}
               >
                 <span className={contactIconClassName}>
@@ -79,14 +81,14 @@ export default function Footer() {
               </a>
 
               <a
-                href={site.cvPath}
-                download={site.cvDownloadName}
+                href={site.resumePath}
+                download={site.resumeDownloadName}
                 className={contactLinkClassName}
               >
                 <span className={contactIconClassName}>
                   <DownloadIcon />
                 </span>
-                <span className={contactTextClassName}>Download CV</span>
+                <span className={contactTextClassName}>Download Resume</span>
               </a>
             </div>
           </div>

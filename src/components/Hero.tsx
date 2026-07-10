@@ -1,7 +1,21 @@
+import type { MouseEvent } from "react";
 import { site } from "../data/site";
 import { GitHubIcon } from "./icons";
 
 export default function Hero() {
+  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+
+    const target = document.querySelector("#contact");
+
+    if (!target) {
+      return;
+    }
+
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", "#contact");
+  };
+
   return (
     <section
       id="home"
@@ -32,17 +46,18 @@ export default function Hero() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <a
           href="#contact"
+          onClick={handleContactClick}
           className="button-hover rounded-full bg-cyan-300 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-200"
         >
           Get in Touch
         </a>
 
         <a
-          href={site.cvPath}
-          download={site.cvDownloadName}
+          href={site.resumePath}
+          download={site.resumeDownloadName}
           className="button-hover rounded-full border border-slate-900/15 px-6 py-3 font-semibold text-slate-900 hover:bg-slate-900/5 dark:border-white/15 dark:text-white dark:hover:bg-white/10"
         >
-          Download CV
+          Download Resume
         </a>
 
         <div className="flex items-center justify-center gap-4">
